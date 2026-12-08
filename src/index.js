@@ -28,7 +28,7 @@ function updateCity(event) {
   if (cityTimeZone === "current") {
     cityTimeZone = moment.tz.guess();
   }
-  let cityName = cityTimeZone.replace("_", "").split("/")[1];
+  let cityName = cityTimeZone.split("/").pop().replaceAll("_", " ");
   let cityTime = moment().tz(cityTimeZone);
   let citiesElement = document.querySelector("#cities");
   citiesElement.innerHTML = `
@@ -40,8 +40,35 @@ function updateCity(event) {
       <div class="time">${cityTime.format("h:mm:ss")} <small>${cityTime.format("A")}</small>
       </div>
     </div>
-    <a href="/">Reset</a>
+    <a href="#" id="reset">Reset</a>
     `;
+
+  document.querySelector("#reset").addEventListener("click", resetCities);
+}
+
+function resetCities(event) {
+  event.preventDefault();
+
+  let citiesElement = document.querySelector("#cities");
+  citiesElement.innerHTML = `
+    <div class="city" id="new-york">
+      <div>
+        <h2>New York</h2>
+        <div class="date"></div>
+      </div>
+      <div class="time"></div>
+    </div>
+    <div class="city" id="london">
+      <div>
+        <h2>London</h2>
+        <div class="date"></div>
+      </div>
+      <div class="time"></div>
+    </div>
+  `;
+
+  document.querySelector("#city").value = "";
+  updateTime();
 }
 
 updateTime();
